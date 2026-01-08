@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liftaid – Volunteer Opportunities Near York University</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Liftaid helps York University students discover local volunteer opportunities and connect with meaningful causes."
+  />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1f2933 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0, #38bdf8 35%, #0f172a 75%);
+      box-shadow:
+        0 0 0 2px rgba(56, 189, 248, 0.7),
+        0 10px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .logo span {
+      font-size: 0.95rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.5);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.25rem 2rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 24px 60px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      top: -80px;
+      right: -40px;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 70%);
+      bottom: -60px;
+      left: -40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem 0.25rem 0.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.2vw + 1.1rem, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.7rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #0b1120;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      box-shadow:
+        0 14px 35px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      transition:
+        transform 0.15s ease-out,
+        box-shadow 0.15s ease-out,
+        filter 0.15s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow:
+        0 20px 45px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 1);
+    }
+
+    .btn-primary span.icon {
+      font-size: 1.1rem;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.9;
+    }
+
+    /* Right card */
+
+    .hero-card {
+      position: relative;
+      border-radius: 1.25rem;
+      padding: 1.2rem 1.2rem 1.15rem;
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 62%);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.95);
+      transform: translateY(4px);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-card-title span.label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-card-title span.value {
+      font-size: 0.95rem;
+    }
+
+    .hero-chip {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric {
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.6rem 0.55rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .metric-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.28rem;
+    }
+
+    .metric-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .metric-pill {
+      font-size: 0.67rem;
+      margin-top: 0.12rem;
+      color: #a5b4fc;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+    }
+
+    .hero-card-footer span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-tag {
+      font-size: 0.68rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: auto;
+      padding: 1.5rem 1.25rem 2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: #a5b4fc;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      .page {
+        padding-top: 1.25rem;
+      }
+
+      header {
+        flex-direction: row;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.7rem 1.4rem 1.6rem;
+      }
+
+      .hero-card {
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 1.5rem 1.2rem 1.4rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <span>Liftaid</span>
+      </div>
+      <span class="pill">Enactus York • York University</span>
+    </header>
+
+    <main class="hero">
+      <section>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Built for York U students</span>
+        </div>
+
+        <h1>
+          Discover volunteer opportunities
+          <span>near York University</span>
+        </h1>
+
+        <p>
+          Connect with meaningful causes, make a real impact, and gain experience which is valued by employers.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-primary"
+            href="https://forms.gle/hfzcFr2bb1RHkEwXA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Get early access</span>
+            <span class="icon">↗</span>
+          </a>
+          <span class="helper-text">Takes under 2 minutes to fill the form.</span>
+        </div>
+      </section>
+
+      <aside class="hero-card" aria-label="Liftaid preview">
+        <div class="hero-card-header">
+          <div class="hero-card-title">
+            <span class="label">Snapshot</span>
+            <span class="value">Impact around York University</span>
+          </div>
+          <span class="hero-chip">Student‑first</span>
+        </div>
+
+        <div class="hero-card-grid">
+          <div class="metric">
+            <div class="metric-label">Causes to support</div>
+            <div class="metric-value">Local nonprofits</div>
+            <div class="metric-pill">Community, youth, environment</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">What you gain</div>
+            <div class="metric-value">Real experience</div>
+            <div class="metric-pill">Resume‑ready projects</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Who it’s for</div>
+            <div class="metric-value">York students</div>
+            <div class="metric-pill">All programs welcome</div>
+          </div>
+        </div>
+
+        <div class="hero-card-footer">
+          <div>
+            <span>Match with roles that fit your skills, schedule, and interests.</span>
+            <div class="hero-tag-row">
+              <span class="hero-tag">Flexible hours</span>
+              <span class="hero-tag">Skill‑based roles</span>
+              <span class="hero-tag">On‑campus & nearby</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Liftaid • An Enactus York initiative.
+    Built for students at <a href="https://www.yorku.ca" target="_blank" rel="noopener noreferrer">York University</a>.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
